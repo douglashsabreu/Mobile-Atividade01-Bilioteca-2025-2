@@ -27,16 +27,36 @@ void main() {
         biblioteca.listarAcervo();
         break;
       case '2':
-        stdout.write('Digite o título do produto: ');
-        final titulo = stdin.readLineSync() ?? '';
+        print('\n--- Acervo da Biblioteca ---');
+        biblioteca.listarAcervo();
+        if (biblioteca.acervoEstaVazio()) {
+          break;
+        }
+        stdout.write('\nDigite o índice do produto para emprestar: ');
+        final indiceStr = stdin.readLineSync() ?? '';
+        final indice = int.tryParse(indiceStr);
+        if (indice == null) {
+          print('Índice inválido. Digite um número.');
+          break;
+        }
         stdout.write('Digite seu nome: ');
         final nomeUsuario = stdin.readLineSync() ?? '';
-        biblioteca.emprestarProduto(titulo, nomeUsuario);
+        biblioteca.emprestarProdutoPorIndice(indice, nomeUsuario);
         break;
       case '3':
-        stdout.write('Digite o título do produto: ');
-        final tituloDevolucao = stdin.readLineSync() ?? '';
-        biblioteca.devolverProduto(tituloDevolucao);
+        print('\n--- Produtos Emprestados ---');
+        biblioteca.listarProdutosEmprestados();
+        if (biblioteca.produtosEmprestadosEstaVazio()) {
+          break;
+        }
+        stdout.write('\nDigite o índice do produto para devolver: ');
+        final indiceDevolucaoStr = stdin.readLineSync() ?? '';
+        final indiceDevolucao = int.tryParse(indiceDevolucaoStr);
+        if (indiceDevolucao == null) {
+          print('Índice inválido. Digite um número.');
+          break;
+        }
+        biblioteca.devolverProdutoPorIndice(indiceDevolucao);
         break;
       case '4':
         print('Saindo do sistema...');
